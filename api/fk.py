@@ -49,6 +49,7 @@ ALLOWED_HOSTS = {
     "www.flipkart.com",
     "minutes.flipkart.com",
     "m.flipkart.com",
+    "api2.grofers.com",
 }
 
 # Numbered Rome hosts the Minutes app uses for its page-flow
