@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>cf_test</title></head>
+<body><pre id="out">RUNNING</pre>
+<script>
+(async () => {
+  const out = document.getElementById('out');
+  try {
+    const hash = location.hash.slice(1);
+    const params = new URLSearchParams(hash);
+    const token = params.get('token') || '';
+    if (!token) { out.textContent = 'NO_TOKEN_IN_HASH'; return; }
+    const res = await fetch('https://api2.grofers.com/v1/order_count', {
+      method: 'GET',
+      headers: {
+        'User-Agent': 'com.grofers.customerapp/280180130 (Linux; U; Android 12; en_US; Xiaomi; Build/SKQ1.211006.001; Cronet/149.0.7827.114)',
+        'Accept': 'application/json',
+        'host_app': 'blinkit',
+        'app_client': 'consumer_android',
+        'app_version': '80180130',
+        'version_code': '80180130',
+        'version_name': '18.13.0',
+        'auth_key': '45bff2b1437ff764d5e5b9b292f9771428e18fc40b7f3b7303d196ea84ab4341',
+        'access_token': token
+      }
+    });
+    const text = await res.text();
+    out.textContent = 'HTTP ' + res.status + ' BODY: ' + text;
+  } catch (e) {
+    out.textContent = 'FETCH_ERROR: ' + (e && e.message ? e.message : String(e));
+  }
+})();
+</script>
+</body></html>
